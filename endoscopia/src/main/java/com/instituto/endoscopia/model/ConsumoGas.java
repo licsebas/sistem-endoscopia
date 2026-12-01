@@ -25,4 +25,26 @@ public class ConsumoGas {
     public Double getFinalVol() { return finalVol; } public void setFinalVol(Double finalVol) { this.finalVol = finalVol; }
     public Double getConsumo() { return consumo; } public void setConsumo(Double consumo) { this.consumo = consumo; }
     public String getUsuario() { return usuario; } public void setUsuario(String usuario) { this.usuario = usuario; }
+    private Double precioUnitario = 0.0;
+    private Double costoGas = 0.0;
+    private Double acarreo = 0.0;
+    private Double costoTotal = 0.0;
+
+    public Double getPrecioUnitario() { return precioUnitario; }
+    public void setPrecioUnitario(Double precioUnitario) { this.precioUnitario = precioUnitario; }
+
+    public Double getCostoGas() { return costoGas; }
+    public void setCostoGas(Double costoGas) { this.costoGas = costoGas; }
+
+    public Double getAcarreo() { return acarreo; }
+    public void setAcarreo(Double acarreo) { this.acarreo = acarreo; }
+
+    public Double getCostoTotal() { return costoTotal; }
+    public void setCostoTotal(Double costoTotal) { this.costoTotal = costoTotal; }
+
+
+
+
+
+
 }

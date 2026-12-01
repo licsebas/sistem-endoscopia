@@ -1,15 +1,18 @@
 package com.instituto.endoscopia.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "dias_vacaciones_totales", columnDefinition = "integer default 14")
+    private int diasVacacionesTotales = 14;
+
+    public int getDiasVacacionesTotales() { return diasVacacionesTotales; }
+    public void setDiasVacacionesTotales(int diasVacacionesTotales) { this.diasVacacionesTotales = diasVacacionesTotales; }
+
 
     // Datos de la cuenta
     private String username;
@@ -23,6 +26,7 @@ public class Usuario {
     private String dni;
     private String sexo;
     private String fechaNacimiento;
+
 
     // Contacto y Ubicación
     private String telefono;
@@ -69,4 +73,15 @@ public class Usuario {
     public void setCiudad(String ciudad) { this.ciudad = ciudad; }
     public String getDireccion() { return direccion; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
+
+    @Column(name = "turno_horario")
+    private String turnoHorario = "Sin definir";
+
+    public String getTurnoHorario() { return turnoHorario; }
+    public void setTurnoHorario(String turnoHorario) { this.turnoHorario = turnoHorario; }
+    private String accesos = "control,tareas,inventario,oxigeno,licencias";
+
+    public String getAccesos() { return accesos; }
+    public void setAccesos(String accesos) { this.accesos = accesos; }
+
 }

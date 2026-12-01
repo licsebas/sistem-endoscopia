@@ -1,6 +1,7 @@
 package com.instituto.endoscopia.controller;
 
 import com.instituto.endoscopia.model.Usuario;
+import com.instituto.endoscopia.repository.UsuarioRepository;
 import com.instituto.endoscopia.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "*")
+
 public class UsuarioController {
 
     @Autowired
@@ -78,5 +80,14 @@ public class UsuarioController {
     @PutMapping("/mi-perfil/{username}")
     public void actualizarMiPerfil(@PathVariable String username, @RequestBody Usuario datos) {
         usuarioService.actualizarMiPerfil(username, datos);
+    }
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+    @PutMapping("/{id}/accesos")
+    public org.springframework.http.ResponseEntity<?> actualizarAccesos(@PathVariable Long id, @RequestParam String accesos) {
+        return usuarioRepository.findById(id).map(u -> {
+            u.setAccesos(accesos);usuarioRepository.save(u);
+            return org.springframework.http.ResponseEntity.ok().build();
+        }).orElse(org.springframework.http.ResponseEntity.notFound().build());
     }
 }

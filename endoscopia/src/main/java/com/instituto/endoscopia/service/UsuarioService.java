@@ -61,6 +61,7 @@ public class UsuarioService {
             u.setDni(d.getDni()); u.setSexo(d.getSexo()); u.setFechaNacimiento(d.getFechaNacimiento());
             u.setTelefono(d.getTelefono()); u.setPais(d.getPais()); u.setProvincia(d.getProvincia());
             u.setCiudad(d.getCiudad()); u.setDireccion(d.getDireccion());
+            u.setTurnoHorario(d.getTurnoHorario()); // <--- AGREGAR ESTA LÍNEA
             usuarioRepository.save(u);
         });
     }

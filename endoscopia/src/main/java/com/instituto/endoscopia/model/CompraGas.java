@@ -22,4 +22,16 @@ public class CompraGas {
     public Double getVolumen() { return volumen; } public void setVolumen(Double volumen) { this.volumen = volumen; }
     public Double getPrecio() { return precio; } public void setPrecio(Double precio) { this.precio = precio; }
     public String getUsuario() { return usuario; } public void setUsuario(String usuario) { this.usuario = usuario; }
+    private Integer cantidadTubos = 0;
+    private Double acarreo = 0.0;
+
+    public Integer getCantidadTubos() { return cantidadTubos; }
+    public void setCantidadTubos(Integer cantidadTubos) { this.cantidadTubos = cantidadTubos; }
+
+    public Double getAcarreo() { return acarreo; }
+    public void setAcarreo(Double acarreo) { this.acarreo = acarreo; }
+
+
+
+
 }

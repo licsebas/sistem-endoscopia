@@ -60,6 +60,8 @@ public class EndoscopioController {
     public void mandarADeposito(@PathVariable Long id, @RequestParam String motivo) {
         endoscopioRepository.findById(id).ifPresent(eq -> {
             eq.setEstado("En Depósito");
+            String fecha = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            eq.getHistorialReparaciones().add(fecha + " - Depósito: " + motivo);
             // Si tienes un campo para historial de movimientos, puedes agregar el motivo aquí
             endoscopioRepository.save(eq);
         });
