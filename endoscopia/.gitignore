@@ -36,3 +36,8 @@ data/
 *.mv.db
 *.bat
 
+# Ignorar base de datos local y scripts de arranque
+
+datos_prueba/
+*.trace.db
+src/main/resources/application-prueba.properties
