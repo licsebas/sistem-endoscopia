@@ -50,7 +50,7 @@ public class Licencia {
     private String motivo;              // Ej: "Gripe", "Turno médico", "Estudio"
     private String certificadoNombre;   // Nombre del archivo (ej: certificado.pdf)
 
-    @Lob
+    @Column(columnDefinition = "TEXT")
     private String certificadoData;     // El archivo (imagen o PDF) guardado en Base64
 
     public String getTipo() { return tipo; }
